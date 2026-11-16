@@ -146,7 +146,7 @@ test('menu grants expose every template asset, including the person directory us
   assert.equal(menus[0].name, '智能巡更')
   assert(template.includes('- id: cloud-patrol\n'))
   assert.deepEqual(groups.map(node => node.id), [
-    'patrol-base', 'patrol-point-management', 'patrol-record-management',
+    'patrol-point-management', 'patrol-base', 'patrol-record-management',
     'patrol-statistics',
   ])
   assert(groups.every(node => node.children?.every(child => !child.children?.length)))
@@ -179,12 +179,43 @@ test('mobile execution grants are explicit and do not turn record queries into g
   assert(template.includes('{id: mobile, granted: true}'))
 })
 
-test('point role candidates grant both role and member queries without directory writes', () => {
+test('point configuration grants role and roster member reads without directory writes', () => {
   const points = pages.find(page => page.id === 'patrol-points')
-  // PatrolRoleService 先查应用角色，再通过 authService:user 解析可读成员；缺少任一查询权限都会返回 403。
+  // 角色名称无需成员；排班模板与员工选择仍需 user 查询，不能把查询提升为人员维护权限。
   for (const permission of ['role', 'user']) {
     assert.deepEqual(points.permissions.find(item => item.permission === permission)?.actions, ['query'])
     assert(points.assetTypes.includes(permission))
+  }
+})
+
+test('record-only and report-only grants include their filter, location and image read dependencies', () => {
+  const cases = [
+    { id: 'patrol-records', dependencies: [
+      ['patrol-execution', 'patrolPlan'],
+      ['patrol-category', 'patrolCategory'],
+      ['patrol-level', 'patrolLevel'],
+      ['patrol-point', 'patrolPoint'],
+      ['patrol-attachment', 'patrolAttachment'],
+    ] },
+    { id: 'patrol-coverage', dependencies: [
+      ['patrol-report', 'patrolPlan'],
+      ['patrol-category', 'patrolCategory'],
+      ['patrol-level', 'patrolLevel'],
+      ['patrol-attachment', 'patrolAttachment'],
+    ] },
+  ]
+  // 仅授权当前页面，不借用点位管理或“手机巡更”按钮来补齐读取能力。
+  for (const { id, dependencies } of cases) {
+    const page = pages.find(item => item.id === id)
+    for (const [permission, assetType] of dependencies) {
+      assert.deepEqual(page.permissions.find(item => item.permission === permission)?.actions,
+        ['query'], `${id} must independently grant ${permission}:query`)
+      assert(page.assetTypes.includes(assetType), `${id} must expose ${assetType} data scope`)
+      assert(template.includes(`asset-type: ${assetType}`), `${assetType} must remain inside the template ceiling`)
+    }
+    assert(page.permissions.every(item => item.actions.every(action => action === 'query')))
+    assert(!page.permissions.some(item => ['user', 'role'].includes(item.permission)),
+      `${id} must display fact snapshots without requiring the live person or role directory`)
   }
 })
 

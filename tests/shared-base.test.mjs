@@ -60,7 +60,7 @@ test('公共模块唯一提供基础菜单和路由，业务不再注册基础�
   assert(!flatten(menus).some(menu => menu.id === 'decoration-basic'))
   const patrolRoot = menus.find(menu => menu.code === 'cloud-patrol')
   assert.deepEqual(patrolRoot.children.map(menu => menu.id), [
-    'patrol-base', 'patrol-point-management', 'patrol-record-management', 'patrol-statistics', 'patrol-system',
+    'patrol-point-management', 'patrol-base', 'patrol-record-management', 'patrol-statistics', 'patrol-system',
   ])
   const system = patrolRoot.children.at(-1)
   assert.equal(system.name, '系统管理')

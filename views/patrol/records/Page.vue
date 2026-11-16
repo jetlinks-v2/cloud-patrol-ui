@@ -115,12 +115,14 @@ const columns = computed(() => [
 .patrol-records > :deep(.jtable-body-spin) { min-width: 0; }
 .record-legend { display: inline-flex; gap: 16px; margin-inline-start: 16px; align-items: center; }
 .record-legend > span { display: inline-flex; gap: 6px; align-items: center; }
-.record-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
-.record-legend-missed { background: #ffda1f; }
-.record-legend-absent { background: #e40707; }
-/* 固定列、悬浮及勾选态也保留业务行色，缺勤使用白字保证可读。 */
-.patrol-records :deep(.ant-table-tbody > tr.patrol-record-missed > td) { background: #ffda1f !important; color: #1f2329; }
-.patrol-records :deep(.ant-table-tbody > tr.patrol-record-absent > td) { background: #e40707 !important; color: #fff; }
-.patrol-records :deep(.patrol-record-absent .ant-btn-link),
-.patrol-records :deep(.patrol-record-absent a) { color: #fff; text-decoration: underline; }
+.record-legend-dot { display: inline-block; width: 10px; height: 10px; border: 1px solid; border-radius: 2px; box-sizing: border-box; }
+.record-legend-missed { background: #fffbe6; border-color: #ffe58f; }
+.record-legend-absent { background: #fff1f0; border-color: #ffa39e; }
+/* 异常行以浅底深字提示，固定列保持同色，悬停仅轻微加深。 */
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-missed > td) { background: #fffbe6 !important; color: #303133; }
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-absent > td) { background: #fff1f0 !important; color: #303133; }
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-missed:hover > td),
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-missed > td.ant-table-cell-row-hover) { background: #fff7cc !important; }
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-absent:hover > td),
+.patrol-records :deep(.ant-table-tbody > tr.patrol-record-absent > td.ant-table-cell-row-hover) { background: #ffe4e1 !important; }
 </style>

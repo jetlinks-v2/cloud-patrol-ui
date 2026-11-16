@@ -16,11 +16,29 @@ const result = await build({
 const mod = {exports: {}}
 new Function('require', 'module', 'exports', result.outputFiles[0].text)(createRequire(import.meta.url), mod, mod.exports)
 const filter = mod.exports.patrolMenuFilter.filter
-const page = {id: 'patrol-levels', code: 'patrol/levels', name: '点位等级', url: '/park/patrol/levels', buttons: [{id: 'save'}], assetAccesses: [{assetType: 'patrolLevel'}]}
-const group = {id: 'patrol-base', code: 'patrol/base', name: '巡更基础管理', url: '/park/patrol/base', children: [page]}
+const page = {id: 'patrol-levels', code: 'patrol/levels', icon:'OrderedListOutlined', name: '点位等级', url: '/park/patrol/levels', buttons: [{id: 'save'}], assetAccesses: [{assetType: 'patrolLevel'}]}
+const group = {id: 'patrol-base', code: 'patrol/base', icon:'ControlOutlined', name: '巡更基础管理', url: '/park/patrol/base', children: [page]}
 const system = {id: 'patrol-system', code: 'patrol/system', name: '系统管理', url: '/charging/basic', children: [{id:'patrol-User', code:'patrol/User', name:'用户管理', url:'/charging/basic/users', buttons:[{id:'save'}]}]}
 const patrol = {id: 'cloud-patrol', code:'cloud-patrol', name:'智能巡更', url:'/park/patrol', children: [system, group]}
 const other = {id:'other', code:'other', name:'其他系统', url:'/other', children:[{code:'other/page'}]}
+
+test('旧菜单在应用内分类与点位在前、等级与标准在后，保留授权且不修改输入', () => {
+  const category = {id:'patrol-categories', code:'patrol/categories', buttons:[{id:'save'}], assetTypes:['patrolCategory']}
+  const point = {id:'patrol-points', code:'patrol/points'}
+  const calendar = {id:'patrol-calendar', code:'patrol/calendar'}
+  const standard = {id:'patrol-standards', code:'patrol/standards', icon:'ProfileOutlined'}
+  const input = [{...patrol, children:[{...group, children:[page, standard, category]},
+    {id:'patrol-point-management', code:'patrol/point-management', children:[point, calendar]}, system]}]
+  const before = structuredClone(input)
+  const result = filter(input, {applicationScope:'app-id'})
+  assert.deepEqual(result.map(menu => menu.code), ['patrol/point-management', 'patrol/base', 'charging/basic'])
+  assert.deepEqual(result[0].children.map(menu => menu.code), ['patrol/points', 'patrol/categories', 'patrol/calendar'])
+  assert.deepEqual(result[1].children, [page, standard])
+  assert.deepEqual(result[0].children[1].buttons, category.buttons)
+  assert.deepEqual(result[0].children[1].assetTypes, category.assetTypes)
+  assert.deepEqual(filter(result, {applicationScope:'app-id'}), result)
+  assert.deepEqual(input, before)
+})
 
 test('旧预警配置在项目及独立应用导航均移除，其他菜单权限保持原样', () => {
   const warning = {id:'patrol-warnings', code:'patrol/warnings', name:'异常预警配置'}

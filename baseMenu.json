@@ -17,219 +17,6 @@
     "buttons": [],
     "children": [
       {
-        "id": "patrol-base",
-        "code": "patrol/base",
-        "name": "巡更基础管理",
-        "i18nMessages": {
-          "name": {
-            "zh": "巡更基础管理",
-            "en": "Patrol settings"
-          }
-        },
-        "owner": "app",
-        "url": "/park/patrol/base",
-        "icon": "UnorderedListOutlined",
-        "sortIndex": 1,
-        "permissions": [],
-        "buttons": [],
-        "children": [
-          {
-            "id": "patrol-levels",
-            "code": "patrol/levels",
-            "name": "点位等级",
-            "i18nMessages": {
-              "name": {
-                "zh": "点位等级",
-                "en": "Levels"
-              }
-            },
-            "owner": "app",
-            "url": "/park/patrol/levels",
-            "icon": "UnorderedListOutlined",
-            "showPage": [
-              "patrol-level"
-            ],
-            "assetType": "patrolLevel",
-            "accessSupport": "support",
-            "assetTypes": [
-              "patrolLevel"
-            ],
-            "sortIndex": 1,
-            "permissions": [
-              {
-                "permission": "patrol-level",
-                "actions": [
-                  "query"
-                ]
-              }
-            ],
-            "buttons": [
-              {
-                "id": "save",
-                "name": "保存",
-                "permissions": [
-                  {
-                    "permission": "patrol-level",
-                    "actions": [
-                      "save"
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "delete",
-                "name": "删除",
-                "i18nMessages": {
-                  "zh_CN": "删除",
-                  "en_US": "Delete",
-                  "en": "Delete"
-                },
-                "permissions": [
-                  {
-                    "permission": "patrol-level",
-                    "actions": [
-                      "delete"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "patrol-standards",
-            "code": "patrol/standards",
-            "name": "巡更标准",
-            "i18nMessages": {
-              "name": {
-                "zh": "巡更标准",
-                "en": "Inspection standards"
-              }
-            },
-            "owner": "app",
-            "url": "/park/patrol/standards",
-            "showPage": [
-              "patrol-standard"
-            ],
-            "assetType": "patrolStandard",
-            "accessSupport": "support",
-            "assetTypes": [
-              "patrolStandard",
-              "patrolAttachment"
-            ],
-            "sortIndex": 2,
-            "permissions": [
-              {
-                "permission": "patrol-standard",
-                "actions": [
-                  "query"
-                ]
-              },
-              {
-                "permission": "patrol-attachment",
-                "actions": [
-                  "query"
-                ]
-              }
-            ],
-            "buttons": [
-              {
-                "id": "save",
-                "name": "保存",
-                "permissions": [
-                  {
-                    "permission": "patrol-standard",
-                    "actions": [
-                      "save"
-                    ]
-                  },
-                  {
-                    "permission": "patrol-attachment",
-                    "actions": [
-                      "save"
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "delete",
-                "name": "删除",
-                "i18nMessages": {
-                  "zh_CN": "删除",
-                  "en_US": "Delete",
-                  "en": "Delete"
-                },
-                "permissions": [
-                  {
-                    "permission": "patrol-standard",
-                    "actions": [
-                      "delete"
-                    ]
-                  }
-                ]
-              }
-            ],
-            "icon": "UnorderedListOutlined"
-          },
-          {
-            "id": "patrol-categories",
-            "code": "patrol/categories",
-            "name": "巡更点分类",
-            "i18nMessages": {
-              "name": {
-                "zh": "巡更点分类",
-                "en": "Categories"
-              }
-            },
-            "owner": "app",
-            "url": "/park/patrol/categories",
-            "showPage": [
-              "patrol-category"
-            ],
-            "assetType": "patrolCategory",
-            "accessSupport": "support",
-            "assetTypes": [
-              "patrolCategory"
-            ],
-            "sortIndex": 3,
-            "permissions": [
-              {
-                "permission": "patrol-category",
-                "actions": [
-                  "query"
-                ]
-              }
-            ],
-            "buttons": [
-              {
-                "id": "save",
-                "name": "保存",
-                "permissions": [
-                  {
-                    "permission": "patrol-category",
-                    "actions": [
-                      "save"
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "delete",
-                "name": "删除",
-                "permissions": [
-                  {
-                    "permission": "patrol-category",
-                    "actions": [
-                      "delete"
-                    ]
-                  }
-                ]
-              }
-            ],
-            "icon": "UnorderedListOutlined"
-          }
-        ]
-      },
-      {
         "id": "patrol-point-management",
         "code": "patrol/point-management",
         "name": "巡更点管理",
@@ -241,8 +28,8 @@
         },
         "owner": "app",
         "url": "/park/patrol/point-management",
-        "icon": "UnorderedListOutlined",
-        "sortIndex": 2,
+        "icon": "EnvironmentOutlined",
+        "sortIndex": 1,
         "permissions": [],
         "buttons": [],
         "children": [
@@ -386,7 +173,64 @@
                 ]
               }
             ],
-            "icon": "UnorderedListOutlined"
+            "icon": "EnvironmentOutlined"
+          },
+          {
+            "id": "patrol-categories",
+            "code": "patrol/categories",
+            "name": "巡更点分类",
+            "i18nMessages": {
+              "name": {
+                "zh": "巡更点分类",
+                "en": "Categories"
+              }
+            },
+            "owner": "app",
+            "url": "/park/patrol/categories",
+            "showPage": [
+              "patrol-category"
+            ],
+            "assetType": "patrolCategory",
+            "accessSupport": "support",
+            "assetTypes": [
+              "patrolCategory"
+            ],
+            "sortIndex": 2,
+            "permissions": [
+              {
+                "permission": "patrol-category",
+                "actions": [
+                  "query"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "id": "save",
+                "name": "保存",
+                "permissions": [
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "save"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "delete",
+                "name": "删除",
+                "permissions": [
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "delete"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "icon": "ApartmentOutlined"
           },
           {
             "id": "patrol-calendar",
@@ -400,7 +244,7 @@
             },
             "owner": "app",
             "url": "/park/patrol/calendar",
-            "icon": "UnorderedListOutlined",
+            "icon": "CalendarOutlined",
             "showPage": [
               "patrol-calendar"
             ],
@@ -410,7 +254,7 @@
               "patrolRoster",
               "patrolPlan"
             ],
-            "sortIndex": 2,
+            "sortIndex": 3,
             "permissions": [
               {
                 "permission": "patrol-calendar",
@@ -420,6 +264,162 @@
               }
             ],
             "buttons": []
+          }
+        ]
+      },
+      {
+        "id": "patrol-base",
+        "code": "patrol/base",
+        "name": "巡更基础管理",
+        "i18nMessages": {
+          "name": {
+            "zh": "巡更基础管理",
+            "en": "Patrol settings"
+          }
+        },
+        "owner": "app",
+        "url": "/park/patrol/base",
+        "icon": "ControlOutlined",
+        "sortIndex": 2,
+        "permissions": [],
+        "buttons": [],
+        "children": [
+          {
+            "id": "patrol-levels",
+            "code": "patrol/levels",
+            "name": "点位等级",
+            "i18nMessages": {
+              "name": {
+                "zh": "点位等级",
+                "en": "Levels"
+              }
+            },
+            "owner": "app",
+            "url": "/park/patrol/levels",
+            "icon": "OrderedListOutlined",
+            "showPage": [
+              "patrol-level"
+            ],
+            "assetType": "patrolLevel",
+            "accessSupport": "support",
+            "assetTypes": [
+              "patrolLevel"
+            ],
+            "sortIndex": 1,
+            "permissions": [
+              {
+                "permission": "patrol-level",
+                "actions": [
+                  "query"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "id": "save",
+                "name": "保存",
+                "permissions": [
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "save"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "delete",
+                "name": "删除",
+                "i18nMessages": {
+                  "zh_CN": "删除",
+                  "en_US": "Delete",
+                  "en": "Delete"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "delete"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "patrol-standards",
+            "code": "patrol/standards",
+            "name": "巡更标准",
+            "i18nMessages": {
+              "name": {
+                "zh": "巡更标准",
+                "en": "Inspection standards"
+              }
+            },
+            "owner": "app",
+            "url": "/park/patrol/standards",
+            "showPage": [
+              "patrol-standard"
+            ],
+            "assetType": "patrolStandard",
+            "accessSupport": "support",
+            "assetTypes": [
+              "patrolStandard",
+              "patrolAttachment"
+            ],
+            "sortIndex": 2,
+            "permissions": [
+              {
+                "permission": "patrol-standard",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
+                "permission": "patrol-attachment",
+                "actions": [
+                  "query"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "id": "save",
+                "name": "保存",
+                "permissions": [
+                  {
+                    "permission": "patrol-standard",
+                    "actions": [
+                      "save"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-attachment",
+                    "actions": [
+                      "save"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "delete",
+                "name": "删除",
+                "i18nMessages": {
+                  "zh_CN": "删除",
+                  "en_US": "Delete",
+                  "en": "Delete"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-standard",
+                    "actions": [
+                      "delete"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "icon": "ProfileOutlined"
           }
         ]
       },
@@ -435,7 +435,7 @@
         },
         "owner": "app",
         "url": "/park/patrol/record-management",
-        "icon": "UnorderedListOutlined",
+        "icon": "FileTextOutlined",
         "sortIndex": 4,
         "permissions": [],
         "buttons": [],
@@ -462,12 +462,25 @@
               "patrolAttachment",
               "user",
               "patrolCategory",
-              "patrolLevel"
+              "patrolLevel",
+              "patrolPoint"
             ],
             "sortIndex": 8,
             "permissions": [
               {
                 "permission": "patrol-execution",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
+                "permission": "patrol-category",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
+                "permission": "patrol-point",
                 "actions": [
                   "query"
                 ]
@@ -557,7 +570,7 @@
                 ]
               }
             ],
-            "icon": "UnorderedListOutlined"
+            "icon": "FileTextOutlined"
           }
         ]
       },
@@ -573,7 +586,7 @@
         },
         "owner": "app",
         "url": "/park/patrol/statistics",
-        "icon": "UnorderedListOutlined",
+        "icon": "BarChartOutlined",
         "sortIndex": 5,
         "permissions": [],
         "buttons": [],
@@ -590,7 +603,7 @@
             },
             "owner": "app",
             "url": "/park/patrol/coverage",
-            "icon": "UnorderedListOutlined",
+            "icon": "DashboardOutlined",
             "showPage": [
               "patrol-report"
             ],
@@ -599,12 +612,19 @@
             "assetTypes": [
               "patrolPlan",
               "patrolCategory",
-              "patrolLevel"
+              "patrolLevel",
+              "patrolAttachment"
             ],
             "sortIndex": 1,
             "permissions": [
               {
                 "permission": "patrol-report",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
+                "permission": "patrol-attachment",
                 "actions": [
                   "query"
                 ]
