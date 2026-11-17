@@ -38,7 +38,7 @@ export function draftOf(resource: Resource, source?: ConfigEntity): ConfigEntity
   const draft: ConfigEntity = source
     ? (JSON.parse(JSON.stringify(source)) as ConfigEntity)
     : { name: '', enabled: true, description: '' }
-  if (resource === 'standards') draft.items = (draft.items ?? []).map(normalizeItem)
+  if (resource === 'standards') { draft.items = (draft.items ?? []).map(normalizeItem); draft.checkInRange ??= 100 }
   if (resource === 'points') { draft.tagIds ??= []; delete draft.assignedRoleIds }
   if (resource === 'warnings') {
     delete draft.projectId

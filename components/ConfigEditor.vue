@@ -32,6 +32,11 @@
           <a-form-item :label="t('Patrol.location')"
             ><a-input v-model:value="model.location" :maxlength="255"
           /></a-form-item>
+          <div class="coordinate-fields">
+            <a-form-item name="longitude" :label="t('Patrol.geo.longitude')" :rules="coordinateRules"><a-input-number :value="model.longitude ?? undefined" @update:value="model.longitude = $event == null ? null : Number($event)" :min="-180" :max="180" :precision="6" style="width:100%" /></a-form-item>
+            <a-form-item name="latitude" :label="t('Patrol.geo.latitude')" :rules="coordinateRules"><a-input-number :value="model.latitude ?? undefined" @update:value="model.latitude = $event == null ? null : Number($event)" :min="-90" :max="90" :precision="6" style="width:100%" /></a-form-item>
+          </div>
+          <a-form-item :label="t('Patrol.geo.address')"><a-input v-model:value="model.locationAddress" :maxlength="255" /></a-form-item>
         </template>
         <a-form-item v-if="resource === 'levels'" name="rule" :label="t('Patrol.rule')" :rules="ruleRules"><RuleSummary v-if="readonly" :rule="model.rule" /><RuleEditor v-else-if="model.rule" ref="ruleEditor" v-model="model.rule" /></a-form-item>
         <template v-if="resource === 'warnings'">
@@ -45,6 +50,9 @@
             <a-input v-model:value="model.colorHex" type="color" class="warning-color-picker" :aria-label="t('Patrol.color')" />
           </a-form-item>
         </template>
+        <a-form-item v-if="resource === 'standards'" name="checkInRange" :label="t('Patrol.geo.range')" :extra="t('Patrol.geo.rangeHint')">
+          <a-input-number :value="model.checkInRange ?? undefined" @update:value="model.checkInRange = $event == null ? null : Number($event)" :min="10" :max="1000" :precision="0" :addon-after="t('Patrol.geo.meters')" />
+        </a-form-item>
         <a-form-item v-if="resource === 'standards'" name="items" :label="t('Patrol.items')" :rules="standardRules"
           ><StandardEditor
             :model-value="model.items || []"
@@ -122,6 +130,7 @@ import {
   Form as AForm,
   FormItem as AFormItem,
   Input as AInput,
+  InputNumber as AInputNumber,
   Select as ASelect,
   Alert as AAlert,
   Textarea as ATextarea,
@@ -187,6 +196,9 @@ watch(inheritedCategory, category => {
   model.projectId = category.projectId
   model.projectName = category.projectName
 }, { immediate: true })
+const coordinateRules = [{ validator: async () => {
+  if ((model.longitude == null) !== (model.latitude == null)) throw new Error(t('Patrol.geo.coordinatePair'))
+} }]
 const imageBusy = ref(false)
 const ruleEditor = ref<InstanceType<typeof RuleEditor>>()
 const ruleRules = [{ validator: async () => {
@@ -217,6 +229,7 @@ async function save() {
 </script>
 
 <style scoped>
+.coordinate-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 .warning-color-picker {
   width: 32px;
   height: 32px;
