@@ -120,6 +120,72 @@
             ],
             "buttons": [
               {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-point",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-tag",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "role",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "user",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-plan",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-roster",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-standard",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "save",
                 "name": "保存",
                 "permissions": [
@@ -206,6 +272,24 @@
             ],
             "buttons": [
               {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "save",
                 "name": "保存",
                 "permissions": [
@@ -263,7 +347,26 @@
                 ]
               }
             ],
-            "buttons": []
+            "buttons": [
+              {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-calendar",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -315,6 +418,24 @@
               }
             ],
             "buttons": [
+              {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              },
               {
                 "id": "save",
                 "name": "保存",
@@ -383,6 +504,30 @@
               }
             ],
             "buttons": [
+              {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-standard",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-attachment",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              },
               {
                 "id": "save",
                 "name": "保存",
@@ -499,6 +644,48 @@
               }
             ],
             "buttons": [
+              {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-execution",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-point",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-attachment",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              },
               {
                 "id": "mobile",
                 "name": "手机巡更",
@@ -642,7 +829,44 @@
                 ]
               }
             ],
-            "buttons": []
+            "buttons": [
+              {
+                "id": "view",
+                "name": "查看",
+                "i18nMessages": {
+                  "zh_CN": "查看",
+                  "zh": "查看",
+                  "en_US": "View",
+                  "en": "View"
+                },
+                "permissions": [
+                  {
+                    "permission": "patrol-report",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-attachment",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-category",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-level",
+                    "actions": [
+                      "query"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
