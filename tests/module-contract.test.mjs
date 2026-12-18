@@ -177,13 +177,14 @@ test('PC point and record view grants cover task queries without the legacy mobi
 
   const records = pages.find(page => page.id === 'patrol-records')
   assert(records.assetTypes.includes('user'))
-  const mobile = records.buttons.find(button => button.id === 'mobile')
-  // 保留旧宿主已有的写操作授权，任务查询已独立并入查看权限。
-  assert.deepEqual(mobile.permissions, [
-    { permission: 'patrol-execution', actions: ['submit', 'submitMissed'] },
+  assert(!records.buttons.some(button => button.id === 'mobile'))
+  const checkIn = records.buttons.find(button => button.id === 'checkIn')
+  assert.equal(checkIn.name, '巡更打卡')
+  assert.deepEqual(checkIn.permissions, [
+    { permission: 'patrol-execution', actions: ['submit'] },
     { permission: 'patrol-attachment', actions: ['save'] },
-    { permission: 'patrol-category', actions: ['query'] },
   ])
+  assert(template.includes('{id: checkIn, granted: true}'))
   assert(!records.permissions.some(permission => permission.actions.includes('submit')))
 })
 

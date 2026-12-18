@@ -711,31 +711,25 @@
                 ]
               },
               {
-                "id": "mobile",
-                "name": "手机巡更",
+                "id": "checkIn",
+                "name": "巡更打卡",
                 "i18nMessages": {
-                  "zh_CN": "手机巡更",
-                  "en_US": "Mobile patrol",
-                  "en": "Mobile patrol"
+                  "zh_CN": "巡更打卡",
+                  "zh": "巡更打卡",
+                  "en_US": "Submit patrol check-in",
+                  "en": "Submit patrol check-in"
                 },
                 "permissions": [
                   {
                     "permission": "patrol-execution",
                     "actions": [
-                      "submit",
-                      "submitMissed"
+                      "submit"
                     ]
                   },
                   {
                     "permission": "patrol-attachment",
                     "actions": [
                       "save"
-                    ]
-                  },
-                  {
-                    "permission": "patrol-category",
-                    "actions": [
-                      "query"
                     ]
                   }
                 ]
