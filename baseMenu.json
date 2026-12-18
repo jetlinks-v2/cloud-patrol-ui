@@ -70,6 +70,12 @@
                 ]
               },
               {
+                "permission": "patrol-task",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
                 "permission": "patrol-tag",
                 "actions": [
                   "query"
@@ -131,6 +137,12 @@
                 "permissions": [
                   {
                     "permission": "patrol-point",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
+                    "permission": "patrol-task",
                     "actions": [
                       "query"
                     ]
@@ -619,6 +631,12 @@
                 ]
               },
               {
+                "permission": "patrol-task",
+                "actions": [
+                  "query"
+                ]
+              },
+              {
                 "permission": "patrol-category",
                 "actions": [
                   "query"
@@ -661,6 +679,12 @@
                     ]
                   },
                   {
+                    "permission": "patrol-task",
+                    "actions": [
+                      "query"
+                    ]
+                  },
+                  {
                     "permission": "patrol-category",
                     "actions": [
                       "query"
@@ -695,12 +719,6 @@
                   "en": "Mobile patrol"
                 },
                 "permissions": [
-                  {
-                    "permission": "patrol-task",
-                    "actions": [
-                      "query"
-                    ]
-                  },
                   {
                     "permission": "patrol-execution",
                     "actions": [

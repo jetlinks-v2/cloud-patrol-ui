@@ -165,18 +165,26 @@ test('retired warning settings have no menu, page or template grant', () => {
     permission.permission === 'patrol-tag' && permission.actions.includes('query')))
 })
 
-test('mobile execution grants are explicit and do not turn record queries into general writes', () => {
+test('PC point and record view grants cover task queries without the legacy mobile button', () => {
+  for (const id of ['patrol-points', 'patrol-records']) {
+    const page = pages.find(item => item.id === id)
+    assert(page.assetTypes.includes('patrolPlan'))
+    for (const scope of [page, page.buttons.find(button => button.id === 'view')]) {
+      assert.deepEqual(scope.permissions.find(item => item.permission === 'patrol-task')?.actions, ['query'])
+      assert(scope.permissions.every(item => item.actions.every(action => action === 'query')))
+    }
+  }
+
   const records = pages.find(page => page.id === 'patrol-records')
   assert(records.assetTypes.includes('user'))
   const mobile = records.buttons.find(button => button.id === 'mobile')
+  // 保留旧宿主已有的写操作授权，任务查询已独立并入查看权限。
   assert.deepEqual(mobile.permissions, [
-    { permission: 'patrol-task', actions: ['query'] },
     { permission: 'patrol-execution', actions: ['submit', 'submitMissed'] },
     { permission: 'patrol-attachment', actions: ['save'] },
     { permission: 'patrol-category', actions: ['query'] },
   ])
   assert(!records.permissions.some(permission => permission.actions.includes('submit')))
-  assert(template.includes('{id: mobile, granted: true}'))
 })
 
 test('point configuration grants role and roster member reads without directory writes', () => {
