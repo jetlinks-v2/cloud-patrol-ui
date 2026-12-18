@@ -56,6 +56,13 @@
           <a-descriptions-item :label="t('Patrol.periodTasks')">{{ dateTime(selected.periodStartTime) }} ～ {{ dateTime(selected.periodEndTime) }}</a-descriptions-item>
           <a-descriptions-item :label="t('Patrol.category')">{{ selected.categoryName || '—' }}</a-descriptions-item>
           <a-descriptions-item :label="t('Patrol.level')">{{ selected.levelName || '—' }}</a-descriptions-item>
+          <template v-if="selected.location">
+            <a-descriptions-item :label="t('Patrol.geo.address')">{{ selected.location.evidence.address || '—' }}</a-descriptions-item>
+            <a-descriptions-item :label="t('Patrol.geo.coordinates')">{{ selected.location.evidence.longitude.toFixed(6) }}, {{ selected.location.evidence.latitude.toFixed(6) }}</a-descriptions-item>
+            <a-descriptions-item :label="t('Patrol.geo.range')">{{ selected.location.reference.rangeMeters }} {{ t('Patrol.geo.meters') }}</a-descriptions-item>
+            <a-descriptions-item :label="t('Patrol.geo.distance')">{{ selected.location.distanceMeters == null ? '—' : `${selected.location.distanceMeters} ${t('Patrol.geo.meters')}` }}</a-descriptions-item>
+            <a-descriptions-item :label="t('Patrol.geo.accuracy')">±{{ selected.location.evidence.accuracy }} {{ t('Patrol.geo.meters') }}</a-descriptions-item>
+          </template>
           <a-descriptions-item :label="t('Patrol.remark')">{{
             selected.remark || '—'
           }}</a-descriptions-item>
